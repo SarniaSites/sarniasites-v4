@@ -1,7 +1,6 @@
 # Handoff
 
-This is a draft. It is separate from the live sarniasites.com and its dashboard, and shares no code with them.
-Every page has `noindex`, so Google ignores it.
+The GitHub Pages copy is a preview with `noindex`. The dashboard is a separate app.
 
 ## Where things are
 - `src/pages.mjs`: all the words and page layouts. Edit here.
@@ -32,11 +31,10 @@ Every page has `noindex`, so Google ignores it.
 - Dark photo at the top of every page, light below.
 - Plain copy. No dashes, slogans or made-up reviews. The only review is Vicki's.
 
-## Before it replaces the live site
-1. Forms post to formsubmit.co for hello@sarnia.site. The first message sends an activation email there, which someone has to click. Later, point the forms at the real dashboard instead.
-2. Swap the block figures on About for the photo of Toby and Tom.
-3. Swap stock photos for our own where we can.
-4. Remove `noindex` in `src/build.mjs` and set the real domain.
-5. Privacy, Terms and Client login link to the live sarniasites.com.
+## Putting it live
+This repo is the source for the public pages on sarniasites.com. `npm run build` makes the GitHub preview. `node src/live.mjs <path to sarniasites>/public` copies the same pages into the live app with the right addresses and no `noindex`. Then deploy from that app (its README has the steps).
+
+- Forms on the live site post to `/api/contact` and show in Admin, Enquiries. On the GitHub preview they email through formsubmit.co.
+- Still to do: a real photo of Toby and Tom on About, and our own photos in place of stock.
 
 Photos are from Unsplash (free licence). Island outline from geoBoundaries (CC BY 4.0).

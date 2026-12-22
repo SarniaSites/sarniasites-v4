@@ -81,7 +81,8 @@ if (quote) { const list = $("[data-list]", quote), blocks = $$(".tb", quote), se
   quote.addEventListener("submit", (e) => { e.preventDefault(); open(wa(text(pick())), "_blank", "noopener"); });
   $("[data-to-form]", quote).addEventListener("click", () => { try { sessionStorage.setItem("quote", text(pick())); } catch {} }); }
 
-/* forms */
+/* forms: the real site saves to the dashboard (Admin, Enquiries). The GitHub preview has no dashboard, so it emails. */
+const PREVIEW = /github\.io$/.test(location.hostname), opened = Date.now();
 $$("[data-form]").forEach((f) => { const kind = f.dataset.form, msg = $("[data-msg]", f), note = $("[data-from-mock]", f); let mock = null;
   try { mock = JSON.parse(sessionStorage.getItem("mock")); } catch {} if (kind !== "Free draft" || !mock?.look) mock = null;
   if (mock) { if (mock.name && f.business) f.business.value = mock.name; note.hidden = false; note.textContent = `We’ll start from the ${mock.look.toLowerCase()} design you picked.`; }
@@ -93,5 +94,5 @@ $$("[data-form]").forEach((f) => { const kind = f.dataset.form, msg = $("[data-m
   f.addEventListener("input", (e) => e.target.closest(".f")?.classList.remove("bad"));
   $("[data-wa]", f).addEventListener("click", () => { const d = data(), L = { name: "Name", business: "Business", contact: "Contact", link: "Page", design: "Design", message: "Message" }; open(wa([kind === "Free draft" ? "Hi, I’d like a free draft." : "Hi,", ...Object.entries(d).map(([k, v]) => `${L[k] || k}: ${v}`)].join("\n")), "_blank", "noopener"); });
   f.addEventListener("submit", async (e) => { e.preventDefault(); if (f._honey.value || !valid()) return; const b = $("[type=submit]", f); b.disabled = true; b.textContent = "Sending";
-    try { const d = data(), r = await fetch("https://formsubmit.co/ajax/hello@sarnia.site", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify({ ...d, _subject: `${kind} from ${d.business || d.name}`, ...(/@/.test(d.contact) ? { _replyto: d.contact } : {}) }), signal: AbortSignal.timeout(15000) }), j = await r.json(); if (!r.ok || String(j.success) !== "true") throw 0; f.reset(); try { sessionStorage.removeItem("mock"); sessionStorage.removeItem("quote"); } catch {} say("Thanks, we’ve got it. We’ll reply within a working day.", 1); }
+    try { const d = data(), r = await fetch(PREVIEW ? "https://formsubmit.co/ajax/hello@sarnia.site" : "/api/contact", { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(PREVIEW ? { ...d, _subject: `${kind} from ${d.business || d.name}`, ...(/@/.test(d.contact) ? { _replyto: d.contact } : {}) } : { ...d, kind, ts: opened }), signal: AbortSignal.timeout(15000) }), j = await r.json().catch(() => ({})); if (j.error) { say(j.error); b.disabled = false; b.textContent = "Send"; return; } if (!r.ok || !(j.ok === true || String(j.success) === "true")) throw 0; f.reset(); try { sessionStorage.removeItem("mock"); sessionStorage.removeItem("quote"); } catch {} say("Thanks, we’ve got it. We’ll reply within a working day.", 1); }
     catch { say("That didn’t send. Use the WhatsApp button and it’ll come straight to us."); } b.disabled = false; b.textContent = "Send"; }); });
