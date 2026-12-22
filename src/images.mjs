@@ -1,6 +1,7 @@
 import fs from "node:fs"; import sharp from "sharp"; import { PHOTOS, LOCAL, HEROES } from "./photos.mjs";
 const out = "assets/img"; fs.mkdirSync(out, { recursive: true }); fs.mkdirSync("src/photos", { recursive: true });
 const need = (f) => !fs.existsSync(`${out}/${f}`);
+// castle-hero-m.webp was made by hand (extra sky on top for phones). Keep it.
 await Promise.all([...Object.entries(PHOTOS), ...Object.entries(LOCAL).map(([n, fx]) => [n, [null, fx]])].map(async ([n, [id, fx]]) => {
   const src = `src/photos/${n}.jpg`, hero = HEROES.includes(n);
   if (id && !fs.existsSync(src)) fs.writeFileSync(src, Buffer.from(await (await fetch(`https://images.unsplash.com/photo-${id}?w=2600&fm=jpg&q=85`)).arrayBuffer()));

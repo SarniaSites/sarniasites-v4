@@ -9,5 +9,5 @@ export const PHOTOS = {
   salon: ["1706629503650-cade709d15e3", 0.5], groomer: ["1719464454959-9cf304ef4774", 0.4], phone: ["1593733925160-6f78dc0be8b6", 0.6], "phone-dark": ["1615840287214-7ff58936c4cf", 0.5], coffee: ["1670404161009-29548c027d06", 0.4],
 };
 // These are already in src/photos. The ones with our sites on the screens are made by tools/screens.py in SarniaSites/sarniasites-v3.
-export const LOCAL = { "laptop-window": 0.6, "laptop-cafe": 0.5, "phone-path": 0.42, "phone-grass": 0.36, "desk-night": 0.55, "shop-counter": 0.5, video: 0.5, shopfront: 0.45, beach: 0.5, joiner: 0.6, electrician: 0.5, decorator: 0.5, "coffee-table": 0.4 };
-export const HEROES = ["marina", "castle-air", "hanois", "town", "havelet", "rock", "lighthouse", "castle-night", "shore", "cliffs", "surf", "desk-night", "laptop-window", "laptop-cafe", "beach"];
+export const LOCAL = { "laptop-window": 0.6, "laptop-cafe": 0.5, "phone-path": 0.42, "phone-grass": 0.36, "desk-night": 0.55, "shop-counter": 0.5, "tablet-shop": 0.45, "castle-hero": 0.55, sunset: 0.5, "castle-day": 0.5, video: 0.5, shopfront: 0.45, beach: 0.5, joiner: 0.6, electrician: 0.5, decorator: 0.5, "coffee-table": 0.4 };
+export const HEROES = ["marina", "castle-air", "hanois", "town", "havelet", "rock", "lighthouse", "castle-night", "castle-hero", "sunset", "castle-day", "tablet-shop", "shore", "cliffs", "surf", "desk-night", "laptop-window", "laptop-cafe", "beach"];

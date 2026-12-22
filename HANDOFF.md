@@ -16,15 +16,18 @@ Every page has `noindex`, so Google ignores it.
 - The hero, logo blocks, colours and font are the same.
 - Home: a row of quick answers, a "What we do" section, and every section links to its own page.
 - New page `/what-we-do/`, and a page for each client at `/work/<name>/`. Client details are in `WORK` at the top of `src/pages.mjs`: add an entry there and its page is made for you.
-- Prices has a quote builder. It never shows a price for the build, because each job is quoted. It sends what was ticked to WhatsApp or the contact form.
+- `/get-a-quote/` (was Prices, and the old address redirects) has a quote builder. It never shows a price, because each job is quoted. It sends what was ticked to WhatsApp or the contact form.
+- Home has "Try a design with your name on it". The designs are listed in `src/looks.mjs`. Each needs `look-<id>.webp`, `look-<id>-p.webp` (phone) and `look-<id>-t.webp` (thumbnail) in `assets/img`, with the logo left blank, and its headline font in `assets/fonts/looks`. **Never show a real business name, number, photo or job in these.** Roofing, cleaning, electrics and heating are our own drafts with every detail removed. Café, salon and shop were made for this page.
+- We do not sell domains or hosting and do not set up Google Business Profiles. Keep the words clear on that.
+- `castle-hero-m.webp` was made by hand with extra sky for phones.
 - Client screenshots: `<id>-tall`, `<id>-phone` and `<id>-plong` in `assets/img`. The close-ups (`er-`, `waw-`, `ic-`) are cropped from them.
 - Photos with our sites on the screens are stock photos with real screenshots placed in them. The scripts are in SarniaSites/sarniasites-v3 under `tools/`.
 
 ## Design rules
-- Black, white and green `#35e06b`. No gradients. Green text on white fails contrast, so use green as a fill with black text.
+- Black, white and green `#35e06b`. No decorative gradients. Green text on white fails contrast, so use green as a fill with black text.
 - The logo blocks are the motif: photo edges, reveals, menu icon, page transitions.
 - Corners are 8px. No pills, tickers, stat counters or photo captions.
-- One font: Host Grotesk. Archivo and Young Serif appear only inside the mock-ups.
+- One font: Host Grotesk. The fonts in `assets/fonts/looks` appear only inside the example designs.
 - Dark photo at the top of every page, light below.
 - Plain copy. No dashes, slogans or made-up reviews. The only review is Vicki's.
 
