@@ -53,7 +53,7 @@ if (box) { const views = $$("[data-v]", box), info = $("[data-info]", box), stri
   // hold the pages at the top while someone types, so they can see their name
   const hold = (v) => { clearTimeout(held); if (v) box.classList.add("hold"); else held = setTimeout(() => box.classList.remove("hold"), 1500); };
   input.addEventListener("focus", () => hold(1)); input.addEventListener("blur", () => hold(0));
-  input.addEventListener("input", () => { fitAll(); $("[data-host]", box).textContent = (label().toLowerCase().normalize("NFD").replace(/&/g, "and").replace(/[^a-z0-9]/g, "") || "yourbusiness") + ".gg"; });
+  input.addEventListener("input", () => { fitAll(); $("[data-host]", box).textContent = (label().toLowerCase().normalize("NFD").replace(/&/g, "and").replace(/[^a-z0-9]/g, "") || "yourbusiness") + ".com"; });
   addEventListener("resize", fitAll);
   $("[data-use]", box).addEventListener("click", () => { try { sessionStorage.setItem("mock", JSON.stringify({ name: input.value.trim(), look: LOOKS[Math.max(0, at)].t })); } catch {} }); }
 

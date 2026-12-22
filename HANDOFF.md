@@ -18,6 +18,7 @@ Every page has `noindex`, so Google ignores it.
 - New page `/what-we-do/`, and a page for each client at `/work/<name>/`. Client details are in `WORK` at the top of `src/pages.mjs`: add an entry there and its page is made for you.
 - `/get-a-quote/` (was Prices, and the old address redirects) has a quote builder. It never shows a price, because each job is quoted. It sends what was ticked to WhatsApp or the contact form.
 - Home has "Try a design with your name on it". The designs are listed in `src/looks.mjs`. Each needs `look-<id>.webp`, `look-<id>-p.webp` (phone) and `look-<id>-t.webp` (thumbnail) in `assets/img`, with the logo left blank, and its headline font in `assets/fonts/looks`. **Never show a real business name, number, photo or job in these.** Roofing, cleaning, electrics and heating are our own drafts with every detail removed. Café, salon and shop were made for this page.
+- We serve the Channel Islands (Guernsey and Jersey) and are based in Guernsey. Visits are only offered in Guernsey for now; Jersey is by phone and message.
 - We do not sell domains or hosting and do not set up Google Business Profiles. Keep the words clear on that.
 - `castle-hero-m.webp` was made by hand with extra sky for phones.
 - Client screenshots: `<id>-tall`, `<id>-phone` and `<id>-plong` in `assets/img`. The close-ups (`er-`, `waw-`, `ic-`) are cropped from them.

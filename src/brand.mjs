@@ -1,3 +1,4 @@
+// Note: assets/og.jpg is now the castle picture, made by hand. Running this file would overwrite it.
 import sharp from "sharp"; import fs from "node:fs";
 const d = "M1357 405h255v247h-255zM862 641h296v246H862zM568 885h294v265H568zM1158 885h282v265h-282zM302 1072h278v246H302zM867 1180h288v273H867z";
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1932 1932"><rect width="1932" height="1932" rx="300" fill="#0b0d0b"/><path fill="#fff" d="${d}"/><path fill="#35e06b" d="M862 641h296v246H862z"/></svg>`;
