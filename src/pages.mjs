@@ -1,6 +1,6 @@
 import { LOOKS } from "./looks.mjs";
 export const WA = (t = "Hi, I’d like a website for my business.") => `https://wa.me/447781326938?text=${encodeURIComponent(t)}`;
-export const FB = "https://www.facebook.com/sarniasites";
+export const FB = "https://www.facebook.com/profile.php?id=61596232154094";
 export const ICON = { fb: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 22v-8.200h2.800l.5-3.300h-3.300V8.400c0-1 .4-1.800 1.900-1.800H17V3.700A19 19 0 0 0 14.700 3.500c-2.500 0-4.300 1.500-4.300 4.300v2.700H7.500v3.300h2.900V22z"/></svg>', wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.700-6.100c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.800 6.800 0 0 1-3.400-3c-.3-.4.300-.4.700-1.300.1-.200 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.8.800-1 1.700-1 2.300.1 1 .5 2 1.200 2.900 1.200 1.700 2.700 3.100 5.300 4 1.600.6 2.500.5 3.300.3.600-.1 1.500-.7 1.700-1.300.2-.6.200-1.200.2-1.300-.2-.200-.4-.300-.8-.6Z"/></svg>' };
 const WORK = [
   { id: "world-aid-walk", slug: "world-aid-walk", name: "World Aid Walk", short: "World Aid Walk", what: "Charity walk", url: "https://worldaidwalk.org.gg", host: "worldaidwalk.org.gg", photo: "cliffs", scene: "laptop-window", c: "#2a2150", text: "Guernsey’s biggest charity walk. The site has the routes, sign-up and sponsors, and it counts down to the day.",
