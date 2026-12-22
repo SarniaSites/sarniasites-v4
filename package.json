@@ -1,0 +1,1 @@
+{"name":"sarniasites-v4","private":true,"type":"module","scripts":{"build":"node src/build.mjs","watch":"node --watch-path=src src/build.mjs"},"devDependencies":{"@fontsource-variable/archivo":"^5.3.1","@fontsource-variable/host-grotesk":"^5.3.1","@fontsource/young-serif":"^5.3.1","esbuild":"^0.28.2","sharp":"^0.35.6","three":"^0.188.0"}}
